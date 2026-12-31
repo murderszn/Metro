@@ -14,7 +14,8 @@ PLACES = {
     "Chicago, Illinois": (41.8781, -87.6298, -1, 0),
     "Cleveland, Ohio": (41.4993, -81.6944, -1, -58),
     "Houston, Texas": (29.7604, -95.3698, 1, 67),
-    "New York, New York": (40.7128, -74.0060, -1, 65),
+    "New York area": (40.7128, -74.0060, -1, 74),
+    "Oakland, California": (37.8044, -122.2712, 1, 0),
     "Seattle, Washington": (47.6062, -122.3321, 1, 0),
 }
 
@@ -32,6 +33,9 @@ def marker(city, count):
     anchor = "start" if direction == 1 else "end"
     label = escape(city.split(",")[0])
     offset = 40 if not dy else -8
+    # Center the longer regional label under its pin, clear of St. Louis.
+    if city == "New York area":
+        offset = -104
     guide = f'<path d="M0 0V{dy - (24 if dy > 0 else -24)}" stroke="#795106" stroke-width="2.5"/>' if dy else ""
     return f'''<g transform="translate({x:.2f} {y:.2f})">{guide}
 <text class="city-name" x="{direction*offset}" y="{dy}" dy=".34em" text-anchor="{anchor}">{label}</text>
@@ -51,6 +55,8 @@ def unique(pairs):
 counts = json.loads((ROOT / "respondents.json").read_text(), object_pairs_hook=unique)
 if {"St. Louis, Missouri", "Columbia, Illinois"} & counts.keys():
     raise ValueError("Combine St. Louis and Columbia, Illinois under St. Louis area in respondents.json.")
+if {"New York, New York", "New York City, New York", "Lake Grove, New York"} & counts.keys():
+    raise ValueError("Combine New York City and Lake Grove under New York area in respondents.json.")
 if not counts or any(k not in PLACES or type(v) is not int or v < 1 for k,v in counts.items()):
     raise ValueError("Use positive whole counts and locations listed in PLACES.")
 total = sum(counts.values())

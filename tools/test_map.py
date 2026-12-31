@@ -18,6 +18,8 @@ assert all(x not in section for x in ('<script','<iframe','<form','mailto:'))
 assert 'inset' not in section and 'locator' not in section
 assert 'St. Louis area includes St. Louis, Missouri, and Columbia, Illinois.' in section
 assert 'Columbia, Illinois' not in rows and 'St. Louis, Missouri' not in rows
+assert 'The New York area includes New York City and Lake Grove on Long Island.' in section
+assert not {'New York, New York','New York City, New York','Lake Grove, New York'} & rows.keys()
 table = re.findall(r'<th scope="row">([^<]*)(?:<span>, ([^<]+)</span>)?</th><td>(\d+)</td>',section)
 assert len(table)==len(rows) and {(f'{c}, {s}' if s else c):int(n) for c,s,n in table}==rows
 labels = re.findall(r'class="city-name"[^>]*>([^<]+)<',section)
@@ -44,7 +46,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert f'<!-- total -->{total+1}<!-- /total -->' in (target/'index.html').read_text()
     rebuilt = (target/'index.html').read_text()
     assert f'{total+1} responses · {len(rows)} locations' in rebuilt
-    for separate in ('Columbia, Illinois','St. Louis, Missouri'):
+    for separate in ('Columbia, Illinois','St. Louis, Missouri','New York, New York','New York City, New York','Lake Grove, New York'):
         (target/'respondents.json').write_text(json.dumps({**rows,separate:1}))
         assert subprocess.run(run,capture_output=True).returncode != 0
         assert (target/'index.html').read_text()==rebuilt
