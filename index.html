@@ -489,14 +489,30 @@ window.onSpotifyIframeApiReady=function(api){
  },function(player){
    const frame=panel.querySelector('iframe');
    if(frame){frame.title='Spotify player for like it was. [bonus track] by Brent Faiyaz';frame.id='spotify-player';frame.loading='eager'}
-   button.onclick=function(){if(playing)player.pause();else player.play()};
-   player.addListener('playback_update',e=>paint(!e.data.isPaused));
-   player.addListener('playback_started',()=>paint(true));
+   // A browser click covers mouse, tap and keyboard activation. Never cancel the original action.
+   function disarm(){document.removeEventListener('click',firstClick,true)}
+   function firstClick(event){
+     if(!event.isTrusted)return;
+     disarm();
+     if(playing||button.contains(event.target)||panel.querySelector('a').contains(event.target))return;
+     player.play();
+   }
+   button.onclick=function(){
+     disarm();
+     if(playing)player.pause();else player.play();
+   };
+   player.addListener('playback_update',e=>{
+     if(!e.data.isPaused&&!e.data.isBuffering){disarm();paint(true)}
+     else if(e.data.isPaused)paint(false);
+   });
+   player.addListener('playback_started',()=>{disarm();paint(true)});
    player.addListener('ready',function(){
      button.hidden=false;
      if(attempted)return;
      attempted=true;
+     if(playing)return;
      paint(false);
+     document.addEventListener('click',firstClick,{capture:true,passive:true});
      if(!document.hidden)player.play();
    });
  });
