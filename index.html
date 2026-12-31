@@ -601,7 +601,7 @@ manual.onblur=()=>manual.hidden=true;
 })();
 </script>
 <!-- Panther script --><script>(()=>{
-const roster=[{"name":"Panther 01"},{"name":"Panther 02"},{"name":"Panther 03"},{"name":"Panther 04"},{"name":"Panther 05"},{"name":"Panther 06"},{"name":"Panther 07"},{"name":"Panther 08"},{"name":"Panther 09"},{"name":"Panther 10"},{"name":"Panther 11"},{"name":"Panther 12"},{"name":"Panther 13"},{"name":"Panther 14"},{"name":"Panther 15"},{"name":"Panther 16"},{"name":"Panther 17"},{"name":"Panther 18"},{"name":"Panther 19"},{"name":"Panther 20"},{"name":"Panther 21"},{"name":"Panther 22"},{"name":"Panther 23"},{"name":"Panther 24"},{"name":"Panther 25"},{"name":"Panther 26"},{"name":"Panther 27"},{"name":"Panther 28"},{"name":"Panther 29"},{"name":"Panther 30"},{"name":"Panther 31"},{"name":"Panther 32"},{"name":"Panther 33"},{"name":"Panther 34"},{"name":"Panther 35"},{"name":"Panther 36"},{"name":"Panther 37"},{"name":"Panther 38"},{"name":"Panther 39"},{"name":"Panther 40"},{"name":"Panther 41"},{"name":"Panther 42"},{"name":"Panther 43"},{"name":"Panther 44"},{"name":"Panther 45"},{"name":"Panther 46"},{"name":"Panther 47"},{"name":"Panther 48"},{"name":"Panther 49"},{"name":"Panther 50"},{"name":"Panther 51"},{"name":"Panther 52"},{"name":"Panther 53"},{"name":"Panther 54"},{"name":"Panther 55"},{"name":"Panther 56"}];
+const roster=[{"name":"Josh Johnson","img":"assets/players/003f09baa26ea7b321be.jpg"},{"name":"Panther 02"},{"name":"Belma Corpening","img":"assets/players/1379d0b6e867716cc478.jpg"},{"name":"Panther 04"},{"name":"Zora McGinnis","img":"assets/players/d091fc8fe2db5ab72e5c.jpg"},{"name":"Panther 06"},{"name":"Kali Racquel","img":"assets/players/441b5325a2a184ff2831.jpg","credit":"Photo by Stephanie Girard"},{"name":"LaChelle Livingston","img":"assets/players/26dc129087c580544ade.jpg"},{"name":"Courtney Maclin","img":"assets/players/37298570b85ee84e8061.jpg"},{"name":"Meade Elspeth Haller","img":"assets/players/a41853d0737d359ef6fd.jpg"},{"name":"Panther 11"},{"name":"Panther 12"},{"name":"Devarati Das","img":"assets/players/9b0536db6fe726c469fb.jpg"},{"name":"Panther 14"},{"name":"Rui Bao","img":"assets/players/0d3cbaa6ef0798f1eb30.jpg"},{"name":"Panther 16"},{"name":"Kara Sykes","img":"assets/players/a6ee2da31f7d249eadae.jpg"},{"name":"Molly Sievert","img":"assets/players/54e997f3b5ca7d852b60.jpg"},{"name":"Panther 19"},{"name":"Becky Smith","img":"assets/players/e73b4b3392a818758425.jpg"},{"name":"Keya Alizadeh","img":"assets/players/9e01935929adb9feb141.jpg"},{"name":"Panther 22"},{"name":"Panther 23"},{"name":"Panther 24"},{"name":"Nhung Le","img":"assets/players/cc117b4588194649c68c.jpg"},{"name":"Kriston Burroughs","img":"assets/players/35c78aa07a6b497be5bd.jpg"},{"name":"Panther 27"},{"name":"Panther 28"},{"name":"Andrew Detjen","img":"assets/players/462fe8f0414b30ef3b8b.jpg"},{"name":"Panther 30"},{"name":"Kalimah Muhammad","img":"assets/players/51bda4487b6f00d18c30.jpg"},{"name":"Panther 32"},{"name":"Panther 33"},{"name":"Panther 34"},{"name":"Panther 35"},{"name":"Panther 36"},{"name":"Nicole du Maine","img":"assets/players/dc7bcda014587a41483a.jpg"},{"name":"Panther 38"},{"name":"Panther 39"},{"name":"Steven Taylor","img":"assets/players/e85fd58026d9f1b814ac.jpg"},{"name":"Panther 41"},{"name":"Panther 42"},{"name":"Panther 43"},{"name":"Michael Wang","img":"assets/players/c9c1a1b8c793fc07e5c9.jpg"},{"name":"Panther 45"},{"name":"Panther 46"},{"name":"Panther 47"},{"name":"Panther 48"},{"name":"Panther 49"},{"name":"Panther 50"},{"name":"Panther 51"},{"name":"Panther 52"},{"name":"Panther 53"},{"name":"Panther 54"},{"name":"Panther 55"},{"name":"Panther 56"}];
 // Shared SVG artwork for the integrated selector and static review prints.
 const ink='#141312',gold='#ffcb26',white='#fff',cream='#fff3c7';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -610,27 +610,22 @@ const path=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
 const group=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>';
 const text=(s,x,y,size,fill=ink,anchor='start',font='Impact,Arial Black,Arial,sans-serif',weight='900')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-family="'+font+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
 const small=(s,x,y,size=13,fill=ink,a='start')=>text(s,x,y,size,fill,a,'Arial,sans-serif','bold');
-const slant=(x,y,words,size,color=ink)=>'<g transform="translate('+x+' '+y+') skewX(-11)">'+text(words,0,0,size,color).replace('<text ','<text data-limit="'+(words==='PANTHER'?(size<60?154:299):words==='SELECT'?(size<60?144:261):words==='TAG TEAM!'?334:111)+'" ')+'</g>';
+const slant=(x,y,words,size,color=ink)=>'<g transform="translate('+x+' '+y+') skewX(-11)">'+text(words,0,0,size,color).replace('<text ','<text data-limit="'+(words==='PANTHER'?(size<60?154:299):words==='SELECT'?(size<60?144:261):words==='TAG TEAM!'?334:words.length===2?66:111)+'" ')+'</g>';
 const spark=(x,y,r,c)=>group(x,y,r/24,path('M0 -24L5 -6L21 -10L9 1L20 13L5 8L0 24L-5 8L-20 12L-9 1L-21 -11L-5 -6Z',c));
 const num=i=>String(i+1).padStart(2,'0');
 function dims(phone){
  return phone?{w:380,h:737,x:3,y:302,step:54,cell:50,cols:7,px:0,py:62,pw:380,ph:172,by:242,bh:48}
  :{w:1160,h:711,x:502,y:111,step:83,cell:76,cols:8,px:0,py:106,pw:470,ph:512,by:636,bh:54}
 }
-function mask(i){
- const palette=['#fff0ae','#e8e5dc','#ffd963','#f4efe2','#e4e5df','#ffedb8'];
- const trim=[gold,'#fff','#ffda55','#ffeaab'][i%4];
- let eyes=['M18 43L43 48 39 54 27 53ZM82 43L57 48 61 54 73 53Z','M17 51L29 41 42 52 29 49ZM58 52L71 41 83 51 71 49Z','M17 43H45L41 55H25ZM55 43H83L75 55H59Z','M18 46L41 44 39 54 26 54ZM57 51L71 41 84 53 71 49Z'][i%4];
- return rect(0,0,100,100,palette[i%6])+path('M0 70L100 6V23L0 87ZM38 100L100 58V100Z','#0000000d')+
- '<g transform="rotate('+[-6,4,0,7,-3][i%5]+' 50 50)">'+
- path('M8 12L32 23 50 18 68 23 92 12 86 41 92 58 66 79 50 86 34 79 8 58 14 41Z',ink)+
- path('M50 18L68 23 92 12 86 41 92 58 66 79 50 86 61 60 52 47Z','#383630')+
- path('M15 21L27 26 18 34ZM85 21L73 26 82 34Z',trim)+path(eyes,trim)+
- path('M34 62L43 56H57L66 62 58 72 50 69 42 72Z','#fff')+
- path('M43 59H57L50 65Z',ink)+(i%3===0?path('M12 31L88 26 87 33 14 38ZM85 28L98 18 94 34Z',gold):i%3===1?path('M33 19L38 6 48 14 55 3 61 14 72 10 66 22Z',gold):'')+'</g>'
+// One copy of the school's existing transparent mascot, shared across the board.
+function mascot(x,y,w,flip=false){
+ return '<g transform="translate('+(flip?x+w:x)+' '+y+') scale('+(flip?-w/479:w/479)+' '+w/479+')"><use xlink:href="#ps-cat"/></g>'
 }
-function pic(p,i,x,y,w){
- return p.img?'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" preserveAspectRatio="xMidYMid slice" xlink:href="'+p.img+'"/>':group(x,y,w/100,mask(i))
+function mask(flip){
+ return rect(0,0,100,100,'#faf8f1')+'<circle cx="50" cy="46" r="38" fill="'+gold+'"/>'+mascot(5,15,90,flip)
+}
+function pic(p,i,x,y,w,flip=false){
+ return p.img?'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'" preserveAspectRatio="xMidYMid slice" xlink:href="'+p.img+'"/>':group(x,y,w/100,mask(flip))
 }
 function title(m){
  const label='PANTHER', a=m?44:81;
@@ -640,19 +635,29 @@ function title(m){
  path('M657 65L1160 36V49L657 70ZM697 75L1160 60V64Z',gold)+
  path('M917 15H1160L1147 57H904Z',ink)+small('M E T R O   /   C L A S S   O F   ’ 0 7',1032,41,13,white,'middle')+spark(612,47,30,ink)+spark(612,47,19,gold))
 }
+function ticket(i,s,active=''){
+ const dark=active==='1P',paper=dark?ink:active?gold:'#f3f2ed';
+ return group(0,0,s/100,
+   path('M0 0H100V85L85 100H0Z',paper)+
+   '<g opacity="'+(active?'.28':'.12')+'">'+mascot(5,5,92)+'</g>'+
+   path('M69 95L94 70V79L78 95Z',dark?gold:active?ink:'#c7c4b9')+
+   slant(7,84,num(i),53,dark?gold:ink))
+}
 function tiles(d,rows){
  return rows.map((p,i)=>{
  const x=d.x+i%d.cols*d.step,y=d.y+Math.floor(i/d.cols)*d.step,s=d.cell;
- let tile=rect(0,0,s,s,ink)+pic(p,i,2,2,s-4);
- tile+=path('M0 '+(s-16)+'h28l-5 16H0Z',p.uncertain?gold:ink)+small(p.uncertain?'?':num(i),10,s-4,12,p.uncertain?ink:white,'middle');
+ let tile=ticket(i,s);
+ if(p.img)tile=rect(0,0,s,s,ink)+pic(p,i,2,2,s-4)+
+ path('M0 '+(s-16)+'h28l-5 16H0Z',p.uncertain?gold:ink)+small(p.uncertain?'?':num(i),10,s-4,12,p.uncertain?ink:white,'middle');
  return group(x,y,1,tile)
  }).join('')
 }
-function cursor(d,i,n){
+function cursor(d,i,n,portrait=false){
  const s=d.cell;
  return group(d.x+i%d.cols*d.step,d.y+Math.floor(i/d.cols)*d.step,1,
- '<rect x="-2" y="-2" width="'+(s+4)+'" height="'+(s+4)+'" stroke="'+ink+'" stroke-width="3" fill="none"/><rect width="'+s+'" height="'+s+'" stroke="'+gold+'" stroke-width="5" fill="none"/>'+
- path('M-3 -5H31L26 13H-3Z',gold)+small(n,11,8,12,ink,'middle')+spark(s-2,s-3,10,gold))
+ (portrait?'':ticket(i,s,n))+
+ '<rect x="-1" y="-1" width="'+(s+2)+'" height="'+(s+2)+'" stroke="'+(n==='1P'?gold:ink)+'" stroke-width="3" fill="none"/>'+
+ path('M-2 -3H25L21 11H-2Z',n==='1P'?gold:ink)+small(n,9,8,11,n==='1P'?ink:white,'middle'))
 }
 function lettering(name,width,cap,x,y,fill=white){
  let str=name.toUpperCase();
@@ -669,25 +674,41 @@ function stage(d,rows,i,lock){
   art+=path('M'+x+' 8h'+(j%3+1)+'L'+W*.48+' '+H*.55+'Z','#ffe790')
  }
  for(let j=0;j<11;j++)for(let k=0;k<6;k++)art+='<circle cx="'+(W-7-k*9)+'" cy="'+(13+j*9)+'" r="'+(3.1-k*.43)+'" fill="#d89b00"/>';
- if(!duo){
+ if(!duo&&!p.img){
+  art=rect(0,0,W,H,'#f7f5ef');
+  if(m){
+   art+='<circle cx="87" cy="85" r="73" fill="'+gold+'"/>'+mascot(6,27,173);
+   art+=path('M186 31L380 18V145L170 156Z',ink);
+   art+=lettering(p.name,181,29,279,97);
+   art+=small('CLASS OF 2007',277,122,12,gold,'middle');
+  }else{
+   art+='<circle cx="242" cy="187" r="162" fill="'+gold+'"/>';
+   art+=path('M0 304L470 224V229L0 313ZM0 322L470 237V239L0 325Z',white);
+   art+=mascot(7,44,452);
+   art+=path('M0 381L470 350V512H0Z',ink);
+   art+=path('M0 374L470 343V350L0 381Z',gold);
+   art+=lettering(p.name,418,68,235,449);
+   art+=small('C L A S S   O F   2 0 0 7',235,486,15,gold,'middle');
+  }
+ }else if(!duo){
   let a=m?154:378,x=m?8:46,y=m?10:18;
   art+=rect(x-5,y-5,a+10,a+10,ink)+pic(p,i,x,y,a);
   if(m){
    const chunks=p.name.split(' '),part=chunks.length>2?Math.ceil(chunks.length/2):1;
    art+=path('M158 56L380 45V137L152 147Z',ink)+lettering(chunks.slice(0,part).join(' '),184,32,268,91)+lettering(chunks.slice(part).join(' '),183,33,268,125,gold);
-   art+=small(p.uncertain?'? CANDIDATE':p.img?'PANTHER  '+num(i):'PLACEHOLDER',180,34,13)+spark(155,135,15,white)
+   art+=small(p.uncertain?'? CANDIDATE':'PANTHER  '+num(i),180,34,13)+spark(155,135,15,white)
   }else{
    art+=path('M2 372L470 344V469L0 487Z',ink)+path('M1 495L449 475 392 488 34 502Z',ink);
    art+=lettering(p.name,420,63,236,440);
    art+=path('M0 30L140 24 130 66 0 71Z',ink)+slant(15,57,'1P / '+num(i),30,gold);
-   art+=path('M264 340H470V372H254Z',gold)+small(p.uncertain?'?  CANDIDATE':p.img?'CLASS OF 2007':'PLACEHOLDER',364,362,16,ink,'middle');
+   art+=path('M264 340H470V372H254Z',gold)+small(p.uncertain?'?  CANDIDATE':'CLASS OF 2007',364,362,16,ink,'middle');
    art+=spark(42,358,37,white)+spark(42,358,22,gold)+spark(417,82,24,white)
   }
  }else{
   const size=m?133:211,top=m?6:119;
   for(const [j,k] of [lock,i].entries()){
    const x=m?(j?219:28):(j?249:10);
-   art+=rect(x-4,top-4,size+8,size+8,ink)+pic(rows[k],k,x,top,size)
+   art+=rect(x-4,top-4,size+8,size+8,ink)+pic(rows[k],k,x,top,size,j===1)
   }
   art+=path(m?'M0 130L380 125V170H0Z':'M0 331L470 310V416L0 440Z',ink)
   for(const [j,k] of [lock,i].entries())art+=lettering(rows[k].name,(m?173:211),m?20:27,W*(j?.75:.25),m?155:384)
@@ -715,8 +736,8 @@ function controls(d,locked){
  }).join('')
 }
 function vector(d,rows,i,lock){
- return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+d.w+'" height="'+d.h+'" viewBox="0 0 '+d.w+' '+d.h+'" aria-hidden="true">'+rect(0,0,d.w,d.h,white)+title(d.w===380)+
- '<g id="ps-tiles">'+tiles(d,rows)+'</g><g id="ps-act">'+stage(d,rows,i,lock)+'</g><g id="ps-buttons">'+controls(d,lock!==null)+'</g><g id="ps-pointer">'+(lock!==null?cursor(d,lock,'1P'):'')+cursor(d,i,lock!==null?'2P':'1P')+'</g></svg>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+d.w+'" height="'+d.h+'" viewBox="0 0 '+d.w+' '+d.h+'" aria-hidden="true"><defs><image id="ps-cat" width="479" height="327" xlink:href="assets/mascot.png"/></defs>'+rect(0,0,d.w,d.h,white)+title(d.w===380)+
+ '<g id="ps-tiles">'+tiles(d,rows)+'</g><g id="ps-act">'+stage(d,rows,i,lock)+'</g><g id="ps-buttons">'+controls(d,lock!==null)+'</g><g id="ps-pointer">'+(lock!==null?cursor(d,lock,'1P',!!rows[lock].img):'')+cursor(d,i,lock!==null?'2P':'1P',!!rows[i].img)+'</g></svg>'
 }
 
 const root=document.getElementById('panther-select');
@@ -724,7 +745,7 @@ const find=id=>root.querySelector('#ps-'+id);
 const board=find('display'),grid=find('grid'),actions=find('actions'),jump=find('jump');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let rows=roster,index=0,lock=null,d,rolling=0;
-const label=p=>p.name+(p.uncertain?' · Candidate only':!p.img?' · Placeholder':'')+(p.credit?' · '+p.credit:'');
+const label=p=>p.name+(p.uncertain?' · Candidate only':!p.img&&!/^Panther [0-9]+$/.test(p.name)?' · Placeholder':'')+(p.credit?' · '+p.credit:'');
 function place(b,x,y,w,h){
  Object.assign(b.style,{left:x*100/d.w+'%',top:y*100/d.h+'%',width:w*100/d.w+'%',height:h*100/d.h+'%'});
 }
@@ -753,7 +774,7 @@ function surprise(){
  let ticks=0;
  rolling=setInterval(()=>{
    if(++ticks>=6||reduce.matches){stop();choose(winner)}
-   else find('pointer').innerHTML=cursor(d,pick(),lock===null?'1P':'2P')
+   else {const j=pick();find('pointer').innerHTML=(lock===null?'':cursor(d,lock,'1P',!!rows[lock].img))+cursor(d,j,lock===null?'1P':'2P',!!rows[j].img)}
  },72)
 }
 function team(){
@@ -777,7 +798,7 @@ function choose(n,animate=true){
  const pair=lock!==null;
  find('act').innerHTML=stage(d,rows,index,lock);
  find('buttons').innerHTML=controls(d,pair);
- find('pointer').innerHTML=(pair?cursor(d,lock,'1P'):'')+cursor(d,index,pair?'2P':'1P');
+ find('pointer').innerHTML=(pair?cursor(d,lock,'1P',!!rows[lock].img):'')+cursor(d,index,pair?'2P':'1P',!!rows[index].img);
  const desc=pair?'Reset team':'Team up';
  controlsUI[2].setAttribute('aria-label',desc);controlsUI[2].title=desc;
  tilesUI.forEach((b,i)=>{
@@ -785,7 +806,7 @@ function choose(n,animate=true){
   b.setAttribute('aria-pressed',String(i===index||i===lock))
  });
  jump.value=String(index);
- find('result').textContent=pair?'Tag team! '+label(rows[lock])+' + '+label(rows[index]):num(index)+' / 56 · '+label(rows[index]);
+ find('result').textContent=pair?'Tag team! '+label(rows[lock])+' + '+label(rows[index]):(/^Panther [0-9]+$/.test(rows[index].name)?label(rows[index])+' of '+rows.length:num(index)+' / 56 · '+label(rows[index]));
  find('help').textContent=pair?'Choose a new partner or hit Surprise Me. Reset Team or Esc brings you back.':'Tap a tile, swipe the portrait or use arrow keys. Team Up pairs two Panthers.';
  fitWords();
  if(animate&&!reduce.matches)for(const el of [find('act'),find('pointer')]){
