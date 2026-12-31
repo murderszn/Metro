@@ -34,8 +34,8 @@ main section{container-type:inline-size;position:relative;z-index:1;min-width:0}
 .tag{display:flex;gap:13px}
 .tag:before,.roundtable .tag:after{content:"";width:36px;height:3px;background:var(--gold);transform:skew(-30deg)}
 h1,figure,p,h2{margin:0}
-h1{margin:12px 0 18px}
-h1 img{display:block;width:100%;height:auto;filter:invert(1) hue-rotate(180deg);filter:url(#ink-title)}
+h1{margin:0 0 18px;padding:clamp(6px,1vw,16px);overflow:visible}
+h1 img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;filter:invert(1) hue-rotate(180deg);filter:url(#ink-title)}
 main p{max-width:29em;font-size:clamp(17px,1.28vw,21px);text-wrap:pretty;color:#373630;margin-top:10px}
 main figure{margin:0 0 0 5%;position:relative}
 main figure img{display:block;width:min(88%,465px);height:auto;margin-inline:auto;object-fit:contain}
@@ -78,7 +78,7 @@ main section{display:contents;container-type:normal}
 main figure{order:1;width:min(100%,490px);margin:8px 0 18px}
 main figure img{width:min(67%,290px)}
 main figcaption{margin:12px 0 0;font-size:11px}
-h1{width:min(95%,460px);position:relative;z-index:1;margin:10px 0 0}
+h1{width:min(100%,480px);flex:none;margin:0}
 main p,.actions{order:2;width:min(100%,550px)}
 main p{max-width:none;text-align:center;text-wrap:balance}
 .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -239,7 +239,7 @@ button{padding:10px;min-width:44px}button span{display:none}
 <body>
 <!-- Re-map the original lettering for white paper without changing the source art. -->
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-<defs><filter id="ink-title" color-interpolation-filters="sRGB">
+<defs><filter id="ink-title" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="-.52 0 -.67 0 1.035  -.69 0 -.46 0 1.035  -1.06 0 0 0 1.035  0 0 0 1 0"/>
 </filter></defs></svg>
 <div class="page">
@@ -256,8 +256,7 @@ button{padding:10px;min-width:44px}button span{display:none}
 </header>
 <main>
 <section aria-labelledby="welcome">
-<div class="tag">20th Class Reunion</div>
-<h1 id="welcome"><img src="assets/title.webp" alt="Twenty years later." width="1983" height="793"></h1>
+<h1 id="welcome"><img src="assets/title.webp" alt="Twenty years later." width="1100" height="440"></h1>
 <p>Hey, Panthers! We’re getting together in St. Louis in 2027. The date and venue are still open.</p>
 <p>Got three minutes? Help us reach everyone and pick a time that works for you.</p>
 <div class="actions">
