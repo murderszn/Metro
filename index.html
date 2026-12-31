@@ -125,6 +125,27 @@ p { text-wrap: pretty }
  #discord:is(:hover,:focus-visible) svg:last-child { transform:translate(2px,-2px) }
 }
 @media(max-width:390px){ #discord { font-size:15px;padding-inline:10px } }
+.roundtable{border-top:1px solid var(--rule);padding:clamp(42px,4.6vw,80px) 0;text-align:center}
+.roundtable .tag{justify-content:center}
+.roundtable .tag:after{content:"";width:40px;height:2px;background:var(--gold)}
+.roundtable h2{font:normal clamp(38px,4.7vw,80px)/1.03 "Times New Roman",Times,serif;letter-spacing:-.05em;margin:22px 0 16px;text-wrap:balance}
+.roundtable p{margin:0 auto;max-width:45em;text-wrap:balance}
+.roundtable b{color:var(--ink)}
+.roundtable ul{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;margin:32px auto 25px;padding:0;max-width:1100px}
+.roundtable li+li{border-left:1px solid var(--rule)}
+.roundtable time{display:flex;flex-direction:column;gap:7px;color:#795718;font:bold 13px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.roundtable time span{color:var(--ink);font:normal clamp(44px,4vw,66px)/1 "Times New Roman",Times,serif;letter-spacing:-.045em}
+.roundtable a{margin:0 auto;padding:12px 8px;gap:9px;background:transparent;border-radius:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;text-decoration-thickness:2px}
+.roundtable a svg{color:#765619}
+.roundtable a:hover{text-decoration-color:currentColor}
+@media(max-width:760px){
+ .roundtable h2{font-size:clamp(33px,9vw,47px)}
+ .roundtable ul{grid-template-columns:repeat(3,1fr);row-gap:25px}
+ .roundtable li:nth-child(4){border-left:0}
+ .roundtable time{font-size:clamp(10px,2.95vw,13px);letter-spacing:.06em}
+ .roundtable .tag{gap:8px;font-size:10px;letter-spacing:.09em}
+ .roundtable .tag:before,.roundtable .tag:after{width:18px}
+}
 </style>
 </head>
 <body>
@@ -175,6 +196,21 @@ Join the Class of ’07 Discord
 <figcaption>St. Louis, MO <span aria-hidden="true">✦</span> 2027</figcaption>
 </figure>
 </main>
+<section class="roundtable" aria-labelledby="roundtable-title">
+<div class="tag">Reunion planning · 2027</div>
+<h2 id="roundtable-title">Metro Class of 2007 <em>Roundtable</em></h2>
+<p>Let’s talk reunion options and plan together. Join us in the <b>General</b> voice channel on the Class of ’07 Discord.</p>
+<p style="margin-top:16px"><b>Sundays at 6:00 PM Central</b></p>
+<ul aria-label="2027 roundtable dates" role="list">
+<li><time datetime="2027-01-17T18:00:00-06:00">January <span>17</span></time></li>
+<li><time datetime="2027-02-21T18:00:00-06:00">February <span>21</span></time></li>
+<li><time datetime="2027-03-21T18:00:00-05:00">March <span>21</span></time></li>
+<li><time datetime="2027-04-18T18:00:00-05:00">April <span>18</span></time></li>
+<li><time datetime="2027-05-16T18:00:00-05:00">May <span>16</span></time></li>
+<li><time datetime="2027-06-20T18:00:00-05:00">June <span>20</span></time></li>
+</ul>
+<a href="https://discord.gg/scgnHzhz9A" target="_blank" rel="noopener noreferrer">Join the Class of ’07 Discord <svg aria-hidden="true" width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18 18 4M5 4h13v13"/></svg></a>
+</section>
 <section class="memories" aria-labelledby="years">
 <h2 id="years">Through <em>the years</em></h2>
 <div class="photo-pair">
