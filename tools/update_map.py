@@ -7,16 +7,15 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "index.html"
 # Approximate city centers only. Values: latitude, longitude, horizontal label
-# direction (1 = right), label vertical offset, use the two-city inset.
+# direction (1 = right), label vertical offset.
 PLACES = {
-    "St. Louis, Missouri": (38.6270, -90.1994, -1, 0, True),
-    "Atlanta, Georgia": (33.7490, -84.3880, 1, 0, False),
-    "Chicago, Illinois": (41.8781, -87.6298, -1, 0, False),
-    "Cleveland, Ohio": (41.4993, -81.6944, -1, -58, False),
-    "Columbia, Illinois": (38.4437, -90.2010, 1, 0, True),
-    "Houston, Texas": (29.7604, -95.3698, 1, 67, False),
-    "New York, New York": (40.7128, -74.0060, -1, 65, False),
-    "Seattle, Washington": (47.6062, -122.3321, 1, 0, False),
+    "St. Louis area": (38.6270, -90.1994, -1, 0),
+    "Atlanta, Georgia": (33.7490, -84.3880, 1, 0),
+    "Chicago, Illinois": (41.8781, -87.6298, -1, 0),
+    "Cleveland, Ohio": (41.4993, -81.6944, -1, -58),
+    "Houston, Texas": (29.7604, -95.3698, 1, 67),
+    "New York, New York": (40.7128, -74.0060, -1, 65),
+    "Seattle, Washington": (47.6062, -122.3321, 1, 0),
 }
 
 def project(lat, lon):
@@ -28,10 +27,8 @@ def project(lat, lon):
             58 + 1254.9315826482468 * (r * cos(theta) - 1.0585335220282912))
 
 def marker(city, count):
-    lat, lon, direction, dy, inset = PLACES[city]
+    lat, lon, direction, dy = PLACES[city]
     x, y = project(lat, lon)
-    if inset:
-        x, y = 219 + (x - 608.25) * 26, 568 + (y - 339.2) * 26
     anchor = "start" if direction == 1 else "end"
     label = escape(city.split(",")[0])
     offset = 40 if not dy else -8
@@ -48,21 +45,24 @@ def replace(source, key, value):
 def unique(pairs):
     data = dict(pairs)
     if len(data) != len(pairs):
-        raise ValueError("Repeated city key. Combine spelling variants first.")
+        raise ValueError("Repeated location key. Combine spelling variants first.")
     return data
 
 counts = json.loads((ROOT / "respondents.json").read_text(), object_pairs_hook=unique)
+if {"St. Louis, Missouri", "Columbia, Illinois"} & counts.keys():
+    raise ValueError("Combine St. Louis and Columbia, Illinois under St. Louis area in respondents.json.")
 if not counts or any(k not in PLACES or type(v) is not int or v < 1 for k,v in counts.items()):
-    raise ValueError("Use positive whole counts and cities listed in PLACES.")
+    raise ValueError("Use positive whole counts and locations listed in PLACES.")
 total = sum(counts.values())
 rows, markers = [], []
 for city, count in sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])):
-    name, state = map(escape, city.split(", "))
-    rows.append(f'<tr><th scope="row">{name}<span>, {state}</span></th><td>{count}</td></tr>')
+    name, _, state = escape(city).partition(", ")
+    suffix = f"<span>, {state}</span>" if state else ""
+    rows.append(f'<tr><th scope="row">{name}{suffix}</th><td>{count}</td></tr>')
     markers.append(marker(city, count))
 source = PAGE.read_text()
-for key, content in {"summary":f"{total} responses · {len(counts)} cities", "markers":"\n".join(markers),
+for key, content in {"summary":f"{total} responses · {len(counts)} locations", "markers":"\n".join(markers),
                      "rows":"\n".join(rows), "total":str(total)}.items():
     source = replace(source, key, content)
 PAGE.write_text(source)
-print(f"{total} responses across {len(counts)} cities")
+print(f"{total} responses across {len(counts)} locations")

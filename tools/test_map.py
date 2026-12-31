@@ -12,11 +12,14 @@ rows = json.loads((root/'respondents.json').read_text())
 total = sum(rows.values())
 page = (root/'index.html').read_text()
 section = page.split('<section class="respondents"',1)[1].split('</section>',1)[0]
-assert f'{total} responses · {len(rows)} cities' in section
+assert f'{total} responses · {len(rows)} locations' in section
 assert f'<!-- total -->{total}<!-- /total -->' in section
 assert all(x not in section for x in ('<script','<iframe','<form','mailto:'))
-table = re.findall(r'<th scope="row">([^<]*)<span>, ([^<]+)</span></th><td>(\d+)</td>',section)
-assert len(table)==len(rows) and {f'{c}, {s}':int(n) for c,s,n in table}==rows
+assert 'inset' not in section and 'locator' not in section
+assert 'St. Louis area includes St. Louis, Missouri, and Columbia, Illinois.' in section
+assert 'Columbia, Illinois' not in rows and 'St. Louis, Missouri' not in rows
+table = re.findall(r'<th scope="row">([^<]*)(?:<span>, ([^<]+)</span>)?</th><td>(\d+)</td>',section)
+assert len(table)==len(rows) and {(f'{c}, {s}' if s else c):int(n) for c,s,n in table}==rows
 labels = re.findall(r'class="city-name"[^>]*>([^<]+)<',section)
 counts = re.findall(r'class="count"[^>]*>(\d+)<',section)
 assert list(zip(labels,counts))==[(c,n) for c,s,n in table]
@@ -34,8 +37,15 @@ with tempfile.TemporaryDirectory() as tmp:
     run=[sys.executable,str(target/'tools/update_map.py')]
     subprocess.run(run,check=True)
     assert (target/'index.html').read_text()==page, 'Rebuild the snapshot before committing'
-    rows[next(iter(rows))]+=1
+    key = 'St. Louis area' if 'St. Louis area' in rows else next(iter(rows))
+    rows[key]+=1
     (target/'respondents.json').write_text(json.dumps(rows))
     subprocess.run(run,check=True,stdout=subprocess.DEVNULL)
     assert f'<!-- total -->{total+1}<!-- /total -->' in (target/'index.html').read_text()
-print('Passed: heading, counts, city labels, static table, marker separation and repeatable updates')
+    rebuilt = (target/'index.html').read_text()
+    assert f'{total+1} responses · {len(rows)} locations' in rebuilt
+    for separate in ('Columbia, Illinois','St. Louis, Missouri'):
+        (target/'respondents.json').write_text(json.dumps({**rows,separate:1}))
+        assert subprocess.run(run,capture_output=True).returncode != 0
+        assert (target/'index.html').read_text()==rebuilt
+print('Passed: heading, counts, location labels, static table, marker separation and repeatable updates')
