@@ -264,15 +264,19 @@ button{padding:10px;min-width:44px}button span{display:none}
 }
 </style><!-- /Panther styles -->
 <style>
-#soundtrack{border-block:1px solid #dfdbd1;padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,48%);align-items:center;gap:6px 24px}
-#soundtrack div{min-width:0}
-#soundtrack strong{display:block;font-size:17px;line-height:1.4}
-#soundtrack p{font-size:14px;color:#514f49;margin:3px 0}
-#soundtrack a{display:inline-flex;align-items:center;min-height:44px;color:#191814;text-underline-offset:4px;font-weight:700}
-#soundtrack strong:before{content:"";display:inline-block;width:10px;height:10px;background:#f2bd28;border:3px solid #191814;border-radius:50%;margin-right:9px;vertical-align:-1px}
-#soundtrack iframe{border:0;width:100%;display:block;border-radius:12px}
-#soundtrack :focus-visible{outline:3px solid #1748be;outline-offset:3px}
-@media(max-width:820px){#soundtrack{grid-template-columns:minmax(0,1fr)}}
+html{scroll-padding-bottom:86px}
+#soundtrack{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:22px 0}
+#soundtrack .deck{width:min(100%,430px);min-width:0}
+#soundtrack iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+#soundtrack a{display:inline-flex;background:none;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#soundtrack p{font-size:14px;color:#504f45}
+#music-switch{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:clamp(12px,2vw,36px);z-index:6;border-radius:32px;background:white;border:1px solid #ddcfaa;box-shadow:0 4px 18px #251d0921;padding:5px 15px 5px 5px;gap:9px;font-size:13px}
+#music-switch[hidden]{display:none}
+#music-switch svg{background:var(--gold);border-radius:50%;padding:9px;width:36px;height:36px}
+#music-switch:hover{border-color:#171611}
+#music-switch:focus-visible{outline:3px solid #1748be}
+footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(max-width:700px){#music-switch{padding:4px}#music-switch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 </head>
 <body>
@@ -318,12 +322,6 @@ Join the Class of ’07 Discord
 <figcaption>St. Louis, MO <span aria-hidden="true">✦</span> 2027</figcaption>
 </figure>
 </main>
-<aside id="soundtrack" aria-label="Optional music on Spotify">
-<div><strong>like it was. [bonus track] · Brent Faiyaz</strong>
-<p>Press play for music while you browse. Spotify may offer a preview only.</p>
-<a href="https://open.spotify.com/track/2UgTHKJFCYqQ7CGmmslDeC" target="_blank" rel="noopener noreferrer">Open in Spotify<span aria-hidden="true">&nbsp;↗</span></a></div>
-<iframe title="Spotify player for like it was. [bonus track] by Brent Faiyaz" src="https://open.spotify.com/embed/track/2UgTHKJFCYqQ7CGmmslDeC?theme=0" width="100%" height="152" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</aside>
 <section class="reel" aria-labelledby="film-title">
   <div class="screen" data-shot="title" data-art>
    <div class="frame">
@@ -468,6 +466,43 @@ Join the Class of ’07 Discord
 </figure>
 </div>
 </section>
+<aside id="soundtrack" aria-label="Reunion music">
+<div><div class="tag">On the turntable</div><b>like it was. [bonus track] · Brent Faiyaz</b>
+<p>Spotify may offer a preview only.</p>
+<a href="https://open.spotify.com/track/2UgTHKJFCYqQ7CGmmslDeC" target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden="true">↗</span></a></div>
+<div class="deck"><div id="spotify-metro"></div></div>
+<button hidden id="music-switch" type="button" aria-controls="spotify-player"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg><span>Play music</span></button>
+</aside>
+<script>
+window.onSpotifyIframeApiReady=function(api){
+ const panel=document.querySelector('#soundtrack'),button=document.querySelector('#music-switch');
+ let playing=false,attempted=false;
+ function paint(on){
+   playing=on;
+   const label=on?'Pause music':'Play music';
+   button.querySelector('span').textContent=label;
+   button.title=label+' · Brent Faiyaz on Spotify';
+   button.querySelector('path').setAttribute('d',on?'M4 2H8V18H4Z M12 2H16V18H12Z':'M5 2L18 10 5 18Z');
+ }
+ api.createController(document.querySelector('#spotify-metro'),{
+   uri:'spotify:track:2UgTHKJFCYqQ7CGmmslDeC',width:'100%',height:152,theme:'dark'
+ },function(player){
+   const frame=panel.querySelector('iframe');
+   if(frame){frame.title='Spotify player for like it was. [bonus track] by Brent Faiyaz';frame.id='spotify-player';frame.loading='eager'}
+   button.onclick=function(){if(playing)player.pause();else player.play()};
+   player.addListener('playback_update',e=>paint(!e.data.isPaused));
+   player.addListener('playback_started',()=>paint(true));
+   player.addListener('ready',function(){
+     button.hidden=false;
+     if(attempted)return;
+     attempted=true;
+     paint(false);
+     if(!document.hidden)player.play();
+   });
+ });
+};
+</script>
+<script async src="https://open.spotify.com/embed/iframe-api/v1"></script>
 <footer>
 <div class="sign"><svg width="25" height="24" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.8" ry="4" transform="rotate(-25 4 10)"/><ellipse cx="22" cy="10" rx="2.8" ry="4" transform="rotate(25 22 10)"/><ellipse cx="10" cy="5" rx="3" ry="4.5"/><ellipse cx="17" cy="5" rx="3" ry="4.5"/><path d="M5 18Q13 4 21 18Q25 26 13 22Q1 26 5 18"/></svg>Once a Panther, always a Panther.</div>
 <div>With love from the Class of ’07 planning crew</div>
