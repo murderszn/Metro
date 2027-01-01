@@ -15,7 +15,8 @@ section = page.split('<section class="respondents"',1)[1].split('</section>',1)[
 assert f'{total} responses · {len(rows)} locations' in section
 assert f'<!-- total -->{total}<!-- /total -->' in section
 assert all(x not in section for x in ('<script','<iframe','<form','mailto:'))
-assert 'inset' not in section and 'locator' not in section
+assert section.count('class="malawi-detail"') == int('Lilongwe, Malawi' in rows)
+assert ('separate detail of Malawi' in section) == ('Lilongwe, Malawi' in rows)
 assert 'St. Louis area includes St. Louis, Missouri, and Columbia, Illinois.' in section
 assert 'Columbia, Illinois' not in rows and 'St. Louis, Missouri' not in rows
 assert 'The New York area includes New York City and Lake Grove on Long Island.' in section
@@ -46,6 +47,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert f'<!-- total -->{total+1}<!-- /total -->' in (target/'index.html').read_text()
     rebuilt = (target/'index.html').read_text()
     assert f'{total+1} responses · {len(rows)} locations' in rebuilt
+    if 'Lilongwe, Malawi' in rows and len(rows)>1:
+        (target/'respondents.json').write_text(json.dumps({k:v for k,v in rows.items() if k!='Lilongwe, Malawi'}))
+        subprocess.run(run,check=True,stdout=subprocess.DEVNULL)
+        rebuilt=(target/'index.html').read_text()
+        assert 'malawi-detail' not in rebuilt and 'separate detail of Malawi' not in rebuilt
     for separate in ('Columbia, Illinois','St. Louis, Missouri','New York, New York','New York City, New York','Lake Grove, New York'):
         (target/'respondents.json').write_text(json.dumps({**rows,separate:1}))
         assert subprocess.run(run,capture_output=True).returncode != 0
