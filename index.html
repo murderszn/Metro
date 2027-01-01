@@ -5,6 +5,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/metro-panthers.webp" type="image/webp">
 <title>Metro High School Class of 2007 · 20th Reunion in St. Louis</title>
 <meta name="description" content="Panthers, help us plan our 2027 reunion in St. Louis. Take three minutes to stay in touch and tell us when you’re free.">
 <style>
@@ -271,6 +272,11 @@ html{scroll-padding-bottom:86px}
 #soundtrack a{display:inline-flex;background:none;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:4px;min-height:44px}
 #soundtrack p{font-size:14px;color:#504f45}
 #music-switch{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));right:clamp(12px,2vw,36px);z-index:6;border-radius:32px;background:white;border:1px solid #ddcfaa;box-shadow:0 4px 18px #251d0921;padding:5px 15px 5px 5px;gap:9px;font-size:13px}
+#soundtrack .deck.open{position:fixed;right:clamp(12px,2vw,36px);bottom:calc(72px + env(safe-area-inset-bottom));z-index:7;width:min(384px,calc(100vw - 24px));padding:10px;background:white;box-shadow:0 6px 30px #24180026;border:1px solid #ddcfaa;border-radius:18px;max-height:calc(100dvh - 90px);overflow:auto}
+#music-options{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#music-options[hidden],#music-retry[hidden]{display:none}
+#music-options button{padding:6px 10px;font-size:14px}
+#music-options a{font-size:13px}
 #music-switch[hidden]{display:none}
 #music-switch svg{background:var(--gold);border-radius:50%;padding:9px;width:36px;height:36px}
 #music-switch:hover{border-color:#171611}
@@ -470,55 +476,109 @@ Join the Class of ’07 Discord
 <div><div class="tag">On the turntable</div><b>like it was. [bonus track] · Brent Faiyaz</b>
 <p>Spotify may offer a preview only.</p>
 <a href="https://open.spotify.com/track/2UgTHKJFCYqQ7CGmmslDeC" target="_blank" rel="noopener noreferrer">Open in Spotify <span aria-hidden="true">↗</span></a></div>
-<div class="deck"><div id="spotify-metro"></div></div>
-<button hidden id="music-switch" type="button" aria-controls="spotify-player"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg><span>Play music</span></button>
+<div class="deck" id="music-deck">
+<div id="music-options" hidden><a href="https://open.spotify.com/track/2UgTHKJFCYqQ7CGmmslDeC" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
+<button type="button" id="music-retry" hidden>Retry</button><button type="button" id="music-close">Close</button></div>
+<p id="music-status" role="status"></p><div id="music-mount"><div id="spotify-metro"></div></div></div>
+<button hidden id="music-switch" type="button" aria-controls="music-deck"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg><span>Play music</span></button>
 </aside>
 <script>
-window.onSpotifyIframeApiReady=function(api){
- const panel=document.querySelector('#soundtrack'),button=document.querySelector('#music-switch');
- let playing=false,attempted=false;
- function paint(on){
-   playing=on;
-   const label=on?'Pause music':'Play music';
+(()=>{
+ const get=id=>document.getElementById('music-'+id);
+ const button=get('switch'),deck=get('deck'),options=get('options'),status=get('status'),mount=get('mount');
+ let api,controller,ready=false,started=false,playing=false,gesture=false,closed=false,failed=false;
+ let timeout,confirm,generation=0;
+ function paint(){
+   const label=playing?'Pause music':failed?'Music options':'Play music';
+   button.hidden=false;
    button.querySelector('span').textContent=label;
    button.title=label+' · Brent Faiyaz on Spotify';
-   button.querySelector('path').setAttribute('d',on?'M4 2H8V18H4Z M12 2H16V18H12Z':'M5 2L18 10 5 18Z');
+   button.querySelector('path').setAttribute('d',playing?'M4 2H8V18H4Z M12 2H16V18H12Z':'M5 2L18 10 5 18Z');
  }
- api.createController(document.querySelector('#spotify-metro'),{
-   uri:'spotify:track:2UgTHKJFCYqQ7CGmmslDeC',width:'100%',height:152,theme:'dark'
- },function(player){
-   const frame=panel.querySelector('iframe');
-   if(frame){frame.title='Spotify player for like it was. [bonus track] by Brent Faiyaz';frame.id='spotify-player';frame.loading='eager'}
-   // A browser click covers mouse, tap and keyboard activation. Never cancel the original action.
-   function disarm(){document.removeEventListener('click',firstClick,true)}
-   function firstClick(event){
-     if(!event.isTrusted)return;
-     disarm();
-     if(playing||button.contains(event.target)||panel.querySelector('a').contains(event.target))return;
-     player.play();
-   }
-   button.onclick=function(){
-     disarm();
-     if(playing)player.pause();else player.play();
-   };
-   player.addListener('playback_update',e=>{
-     if(!e.data.isPaused&&!e.data.isBuffering){disarm();paint(true)}
-     else if(e.data.isPaused)paint(false);
-   });
-   player.addListener('playback_started',()=>{disarm();paint(true)});
-   player.addListener('ready',function(){
-     button.hidden=false;
-     if(attempted)return;
-     attempted=true;
-     if(playing)return;
-     paint(false);
-     document.addEventListener('click',firstClick,{capture:true,passive:true});
-     if(!document.hidden)player.play();
-   });
- });
-};
+ function show(message){
+   if(closed)return;
+   deck.classList.add('open');options.hidden=false;
+   get('retry').hidden=!failed;status.textContent=message;
+ }
+ function hide(){
+   deck.classList.remove('open');options.hidden=true;status.textContent='';
+ }
+ function disarm(){document.removeEventListener('click',first,true)}
+ function close(){
+   closed=true;disarm();clearTimeout(confirm);hide();button.focus({preventScroll:true});
+ }
+ get('close').onclick=close;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!options.hidden)close()});
+ function unavailable(){
+   if(ready)return;
+   failed=true;clearTimeout(timeout);paint();
+   if(gesture)show('Spotify didn’t load. Retry or open the track directly.');
+ }
+ function request(manual){
+   if(!ready){if(failed)show('Spotify didn’t load. Retry or open the track directly.');return}
+   clearTimeout(confirm);
+   if(manual)confirm=setTimeout(()=>{if(!playing)show('Press Play in Spotify below to start the music.')},1800);
+   try{
+     if(manual)controller.resume();else controller.play();
+   }catch{if(manual)show('Press Play in Spotify below to start the music.')}
+ }
+ function first(e){
+   if(!e.isTrusted)return;
+   disarm();
+   if(button.contains(e.target)||e.target.closest?.('#soundtrack a, #music-options')||started)return;
+   gesture=true;request(true);
+ }
+ document.addEventListener('click',first,{capture:true,passive:true});
+ button.onclick=()=>{
+   disarm();gesture=true;closed=false;
+   if(playing){controller.pause();return}
+   if(failed){unavailable();return}
+   request(true);
+ };
+ function mountPlayer(){
+   const id=++generation;
+   try{
+     api.createController(mount.firstElementChild,{uri:'spotify:track:2UgTHKJFCYqQ7CGmmslDeC',width:'100%',height:152,theme:'dark'},player=>{
+       if(id!==generation)return;
+       controller=player;
+       const frame=mount.querySelector('iframe');
+       if(frame){frame.title='Spotify player for like it was. [bonus track] by Brent Faiyaz';frame.loading='eager'}
+       function active(){
+         if(id!==generation)return;
+         started=playing=true;disarm();clearTimeout(confirm);paint();
+         if(!deck.contains(document.activeElement))hide();
+       }
+       player.addListener('playback_started',active);
+       player.addListener('playback_update',e=>{
+         if(id!==generation)return;
+         if(!e.data.isPaused&&!e.data.isBuffering)active();
+         else if(e.data.isPaused&&playing){playing=false;paint()}
+       });
+       player.addListener('ready',()=>{
+         if(id!==generation||ready)return;
+         clearTimeout(timeout);ready=true;failed=false;paint();hide();
+         if(!started&&!closed&&!document.hidden)request(gesture);
+       });
+     });
+   }catch{unavailable()}
+ }
+ function load(){
+   clearTimeout(timeout);timeout=setTimeout(unavailable,10000);
+   if(api){mountPlayer();return}
+   const script=document.createElement('script');
+   script.src='https://open.spotify.com/embed/iframe-api/v1';script.async=true;
+   script.onerror=unavailable;document.head.append(script);
+ }
+ window.onSpotifyIframeApiReady=value=>{if(!api){api=value;mountPlayer()}};
+ get('retry').onclick=()=>{
+   if(ready)return;
+   generation++;failed=false;closed=false;
+   controller?.destroy();mount.replaceChildren(document.createElement('div'));
+   show('Connecting to Spotify…');get('close').focus({preventScroll:true});load();
+ };
+ load();
+})();
 </script>
-<script async src="https://open.spotify.com/embed/iframe-api/v1"></script>
 <footer>
 <div class="sign"><svg width="25" height="24" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="10" rx="2.8" ry="4" transform="rotate(-25 4 10)"/><ellipse cx="22" cy="10" rx="2.8" ry="4" transform="rotate(25 22 10)"/><ellipse cx="10" cy="5" rx="3" ry="4.5"/><ellipse cx="17" cy="5" rx="3" ry="4.5"/><path d="M5 18Q13 4 21 18Q25 26 13 22Q1 26 5 18"/></svg>Once a Panther, always a Panther.</div>
 <div>With love from the Class of ’07 planning crew</div>
