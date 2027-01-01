@@ -548,10 +548,10 @@ Join the Class of ’07 Discord
          started=playing=true;disarm();clearTimeout(confirm);paint();
          if(!deck.contains(document.activeElement))hide();
        }
-       player.addListener('playback_started',active);
+       // Spotify can signal a start and immediately stop. Wait for the clock to advance.
        player.addListener('playback_update',e=>{
          if(id!==generation)return;
-         if(!e.data.isPaused&&!e.data.isBuffering)active();
+         if(!e.data.isPaused&&!e.data.isBuffering&&e.data.position>0)active();
          else if(e.data.isPaused&&playing){playing=false;paint()}
        });
        player.addListener('ready',()=>{
